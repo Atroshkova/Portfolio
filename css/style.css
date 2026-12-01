@@ -645,6 +645,7 @@ html.has-dot-cursor *{
   height:auto;
   max-width:44vw;
   max-height:62vh;
+  vertical-align:bottom;
 }
 #notes-popup.show,
 #works-popup.show{
@@ -996,7 +997,13 @@ html.has-dot-cursor *{
     width: 100%;
     height: auto;
     margin-top: 10px;
-    border-radius: 2px;
+    vertical-align: bottom;
+    line-height: 0;
+    background: var(--bg);
+  }
+  /* dark background on list items so no flash between photos */
+  .app-notes-list li{
+    background: var(--bg);
   }
   .notes-inline-text{
     font-size: var(--mob-size);

@@ -105,7 +105,7 @@
         var imgEl = document.createElement('img');
         imgEl.src = n.image;
         imgEl.className = 'notes-inline-img';
-        imgEl.loading = 'lazy';
+        imgEl.loading = 'eager';
         imgEl.alt = 'A' + String(idx + 1).padStart(3, '0');
         li.appendChild(imgEl);
         if(n.text){
