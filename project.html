@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Project — Anastasia Troshkova</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/nav-type.js"></script>
+</head>
+<body>
+
+<div id="app">
+
+  <aside id="app-menu">
+    <nav class="menu-links" id="menu-links"></nav>
+  </aside>
+
+  <main id="app-content">
+    <div class="app-pane active">
+
+      <!-- right column: pinned to the screen (title, year + type, description) -->
+      <aside class="project-info" id="project-info">
+        <h1 class="project-title" id="project-title"></h1>
+        <div class="project-meta">
+          <span class="project-year" id="project-year"></span><span class="project-medium" id="project-medium"></span>
+        </div>
+        <div class="project-text" id="project-text"></div>
+      </aside>
+
+      <!-- middle column: photos and video — the only thing that scrolls -->
+      <div class="project-gallery" id="project-gallery"></div>
+
+    </div>
+  </main>
+</div>
+
+<div id="lightbox">
+  <button id="lightbox-close" aria-label="Close">&times;</button>
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<script src="js/admin-store.js"></script>
+<script src="js/works-data.js"></script>
+<script src="js/menu.js"></script>
+<script src="js/project.js"></script>
+<script src="js/cursor.js"></script>
+</body>
+</html>

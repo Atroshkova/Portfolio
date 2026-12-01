@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Selected Works — Anastasia Troshkova</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/nav-type.js"></script>
+</head>
+<body>
+
+<div id="app">
+
+  <aside id="app-menu">
+    <nav class="menu-links" id="menu-links"></nav>
+  </aside>
+
+  <main id="app-content">
+
+    <!-- default pane: Notes. Hovering an entry shows its photo in the
+         middle of the screen; the note text itself isn't a link -->
+    <div class="app-pane active" id="pane-notes">
+      <ul id="app-notes-list" class="app-notes-list"></ul>
+    </div>
+
+    <!-- Selected Works pane: built the same way as Notes — a right-hand
+         column (title, year, type, description); hovering an entry shows
+         its photo in the middle of the screen -->
+    <div class="app-pane" id="pane-works">
+      <ul id="works-list" class="app-notes-list"></ul>
+    </div>
+
+  </main>
+</div>
+
+<div id="notes-popup" aria-hidden="true"></div>
+<div id="works-popup" aria-hidden="true"></div>
+
+<script src="js/admin-store.js"></script>
+<script src="js/works-data.js"></script>
+<script src="js/notes-data.js"></script>
+<script src="js/menu.js"></script>
+<script src="js/works.js"></script>
+<script src="js/cursor.js"></script>
+</body>
+</html>

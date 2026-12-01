@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Anastasia Troshkova</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="preload" href="images/film-strip.jpg" as="image">
+<style>
+  /* Mobile-only overrides for this entry page — desktop untouched */
+  @media (max-width: 900px){
+    #hero-pin-wrap{ height: 300dvh; }
+    #hero{ height: 100dvh; min-height: 0; }
+    .film-bg{
+      background-size: 180% auto;
+      background-position: center 0%;
+    }
+    #hero-name{
+      opacity: 1 !important;
+      font-size: clamp(11px, 3.5vw, 15px);
+    }
+  }
+</style>
+</head>
+<body>
+
+<div id="hero-pin-wrap">
+  <header id="hero">
+    <div class="film-bg"></div>
+    <div class="film-grain" aria-hidden="true"></div>
+    <a id="hero-name" href="main.html" target="_blank" rel="noopener">Anastasia Troshkova</a>
+    <div id="scroll-cue">
+      <span>( Scroll )</span>
+    </div>
+  </header>
+</div>
+
+<script src="js/hero.js" defer></script>
+<script src="js/cursor.js" defer></script>
+</body>
+</html>
