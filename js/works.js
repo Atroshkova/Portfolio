@@ -151,7 +151,7 @@
       titleLink.target = '_blank';
       titleLink.rel = 'noopener';
     } else {
-      titleLink.href = '/works/' + slugFor(w) + '.html';
+      titleLink.href = '/works/' + slugFor(w);
     }
     titleLink.textContent = cleanTitle;
     heading.appendChild(titleLink);
