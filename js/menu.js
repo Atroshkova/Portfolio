@@ -4,7 +4,8 @@
   var nav = document.getElementById('menu-links');
   if(!nav) return;
 
-  var page = (window.location.pathname.split('/').pop() || '').toLowerCase();
+  var pathname = window.location.pathname.replace(/\/$/, '').toLowerCase();
+  var page = pathname.split('/').pop() || '';
 
   // CV: use admin-uploaded version if available, otherwise default file
   var CV_URL = 'CV_Anastasia_Troshkova.pdf';
@@ -24,12 +25,12 @@
 
   var isMobile = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
 
-  nav.appendChild(menuLink('About', 'about.html', 'about'));
-  nav.appendChild(menuLink('Selected Works', 'works.html#works', 'works'));
+  nav.appendChild(menuLink('About', '/about', 'about'));
+  nav.appendChild(menuLink('Selected Works', '/works', 'works'));
   if(!isMobile){
-    nav.appendChild(menuLink('Notes', 'works.html#notes', 'notes'));
+    nav.appendChild(menuLink('Notes', '/notes', 'notes'));
   }
-  nav.appendChild(menuLink('Archive', 'archive.html', 'archive'));
+  nav.appendChild(menuLink('Archive', '/archive', 'archive'));
 
   var cv = menuLink('CV', CV_URL, 'cv');
   cv.target = '_blank';
@@ -39,10 +40,11 @@
   // highlight where you are (the empty main page highlights nothing)
   function updateActive(){
     var key = '';
-    if(page === 'about.html'){ key = 'about'; }
-    else if(page === 'archive.html'){ key = 'archive'; }
-    else if(page === 'project.html'){ key = 'works'; }
-    else if(page === 'works.html'){ key = (window.location.hash === '#works') ? 'works' : 'notes'; }
+    if(page === 'about' || page === 'about.html'){ key = 'about'; }
+    else if(page === 'archive' || page === 'archive.html'){ key = 'archive'; }
+    else if(page === 'works' && pathname.indexOf('/works/') !== -1){ key = 'works'; }
+    else if(page === 'notes' || (page === 'works.html' && window.location.hash === '#notes')){ key = 'notes'; }
+    else if(page === 'works' || page === 'works.html' || page === 'selected-works'){ key = 'works'; }
 
     Array.prototype.forEach.call(nav.querySelectorAll('.menu-link'), function(a){
       a.classList.toggle('active', a.getAttribute('data-key') === key);

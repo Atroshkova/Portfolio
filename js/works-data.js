@@ -2,6 +2,7 @@ var works = [
   {
     title: "Unfounded Reasoning",
     url: "https://anastasiatroshkova.cargo.site/Unfounded-Reasoning-ongoing-copy",
+    slug: "unfounded-reasoning",
     medium: "Research project (ongoing)",
     venue: null,
     images: [
@@ -15,6 +16,7 @@ var works = [
   {
     title: "How to Choose a Side of a Circle",
     url: "https://anastasiatroshkova.cargo.site/Circle",
+    slug: "circle",
     medium: "Film, Installation",
     venue: "Royal Academy of Art, The Hague — Graduation Show, July 2025",
     preview: "images/previews/circle.jpg",
@@ -32,6 +34,7 @@ var works = [
   {
     title: "A Testimony of Birdwatching",
     url: "https://anastasiatroshkova.cargo.site/A-Testimony-of-Birdwatching-copy",
+    slug: "birdwatching",
     medium: "Installation",
     venue: "West Den Haag, Feb–Mar 2025",
     images: [
@@ -50,6 +53,7 @@ var works = [
   {
     title: "id344246173",
     url: "https://anastasiatroshkova.cargo.site/id344246173",
+    slug: "id344246173",
     medium: "Publication",
     venue: null,
     images: [
@@ -85,6 +89,7 @@ var works = [
   {
     title: "6 Days",
     url: "https://anastasiatroshkova.cargo.site/6-days-copy",
+    slug: "6-days",
     medium: "Video performance",
     venue: "Les Rencontres de la Photographie d’Arles, Jul–Sep 2024 · The Grey Space in The Middle, The Hague, Jan 2024",
     preview: "images/previews/6-days.jpg",
@@ -105,6 +110,7 @@ var works = [
   {
     title: "Memory Enforcement",
     url: "https://anastasiatroshkova.cargo.site/Memory-Enforcement-copy",
+    slug: "memory-enforcement",
     medium: "Video installation",
     venue: null,
     images: [
@@ -123,6 +129,7 @@ var works = [
   {
     title: "Exotic Gaze",
     url: "https://anastasiatroshkova.cargo.site/Exotic-Gaze-copy",
+    slug: "exotic-gaze",
     medium: "Photo series",
     venue: null,
     images: [
@@ -141,6 +148,7 @@ var works = [
     title: "Dear Blanche",
     videos_last: true,
     url: "https://anastasiatroshkova.cargo.site/Dear-Blanche-copy",
+    slug: "dear-blanche",
     medium: "Publication",
     venue: null,
     images: [

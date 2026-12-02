@@ -1,11 +1,22 @@
 (function(){
 
   function slugFor(w){
+    // Prefer explicit clean slug, fall back to last part of cargo URL
+    if(w.slug) return w.slug;
     var parts = w.url.split('/').filter(Boolean);
     return parts[parts.length - 1];
   }
 
-  var id = new URLSearchParams(window.location.search).get('work');
+  // Support both clean URL (/works/circle) and legacy (?work=circle)
+  var id = null;
+  var pathParts = window.location.pathname.split('/').filter(Boolean);
+  if(pathParts[0] === 'works' && pathParts[1]){
+    // Clean URL: /works/circle
+    id = pathParts[1];
+  } else {
+    // Legacy: ?work=circle
+    id = new URLSearchParams(window.location.search).get('work');
+  }
   var work = works.filter(function(w){ return slugFor(w) === id; })[0];
 
   var titleEl = document.getElementById('project-title');

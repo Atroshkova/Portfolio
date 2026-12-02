@@ -130,6 +130,7 @@
   if (!worksList || typeof works === 'undefined') return;
 
   function slugFor(work) {
+    if(work.slug) return work.slug;
     var parts = work.url.split('/').filter(Boolean);
     return parts[parts.length - 1];
   }
@@ -147,7 +148,7 @@
       titleLink.target = '_blank';
       titleLink.rel = 'noopener';
     } else {
-      titleLink.href = 'project.html?work=' + encodeURIComponent(slugFor(w));
+      titleLink.href = '/works/' + slugFor(w);
     }
     titleLink.textContent = cleanTitle;
     heading.appendChild(titleLink);

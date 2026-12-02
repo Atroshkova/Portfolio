@@ -669,7 +669,7 @@ function renderWorks(container){
   addBtn.textContent = '+ Add Work';
   addBtn.addEventListener('click', function(){
     state.works.push({
-      title: 'New Work', url: '', medium: '', venue: null,
+      title: 'New Work', slug: 'new-work', url: '', medium: '', venue: null,
       images: [], videos: [], date: '', text: '', videos_last: false
     });
     renderTab('works');
@@ -708,11 +708,41 @@ function buildWorkCard(work, idx){
   body.className = 'card-body';
 
   // Title / Date / Medium row
+  // Slug field — auto-generated from title, editable manually
+  var slugInp = document.createElement('input');
+  slugInp.type = 'text';
+  slugInp.value = work.slug || makeSlug(work.title);
+  slugInp.addEventListener('input', function(){
+    work.slug = slugInp.value;
+    slugInp.dataset.manual = '1'; // user edited manually — stop auto-update
+  });
+
+  var titleInp = textInput(work, 'title', function(){
+    hdr.querySelector('.card-header-title').textContent = work.title;
+    // Auto-update slug only if not manually edited
+    if(!slugInp.dataset.manual){
+      var auto = makeSlug(work.title);
+      slugInp.value = auto;
+      work.slug = auto;
+    }
+  });
+
+  var slugFieldWrap = document.createElement('div');
+  slugFieldWrap.className = 'field';
+  var slugLbl = document.createElement('label');
+  slugLbl.textContent = 'URL slug → /works/' + (work.slug || makeSlug(work.title));
+  slugFieldWrap.appendChild(slugLbl);
+  slugInp.addEventListener('input', function(){
+    slugLbl.textContent = 'URL slug → /works/' + slugInp.value;
+  });
+  slugFieldWrap.appendChild(slugInp);
+
   body.appendChild(fieldRow([
-    field('Title', textInput(work, 'title', function(){ hdr.querySelector('.card-header-title').textContent = work.title; })),
+    field('Title', titleInp),
     field('Year / Date', textInput(work, 'date', function(){ hdr.querySelector('.card-header-meta').textContent = work.date; })),
     field('Medium / Type', textInput(work, 'medium'))
   ], '3-col'));
+  body.appendChild(slugFieldWrap);
 
   body.appendChild(field('Venue / Exhibition note', textInput(work, 'venue')));
   body.appendChild(field('Description', textareaInput(work, 'text')));
@@ -1415,6 +1445,14 @@ function hr(){
 
 function esc(str){
   return String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function makeSlug(title){
+  return String(title || '')
+    .toLowerCase()
+    .replace(/['']/g, '')          // remove apostrophes
+    .replace(/[^a-z0-9]+/g, '-')  // non-alphanumeric → dash
+    .replace(/^-+|-+$/g, '');     // trim leading/trailing dashes
 }
 
 /* ============================================================
