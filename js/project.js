@@ -38,6 +38,26 @@
 
   document.title = cleanTitle + ' \u2014 Anastasia Troshkova';
   titleEl.textContent = cleanTitle;
+
+  // Open Graph meta tags for project pages (for link previews in messengers)
+  function setMeta(prop, content, isName){
+    if(!content) return;
+    var el = document.createElement('meta');
+    el.setAttribute(isName ? 'name' : 'property', prop);
+    el.setAttribute('content', content);
+    document.head.appendChild(el);
+  }
+  var ogImg = work.preview || (work.images && work.images[0]) || '';
+  var ogDesc = (work.text || '').split('\n\n')[0].replace(/<[^>]+>/g,'').substring(0, 200);
+  var ogUrl  = 'https://anastasiatroshkova.com/works/' + (work.slug || id);
+  setMeta('og:title',       cleanTitle + ' \u2014 Anastasia Troshkova');
+  setMeta('og:description', ogDesc);
+  setMeta('og:image',       ogImg);
+  setMeta('og:url',         ogUrl);
+  setMeta('og:type',        'article');
+  setMeta('description',    ogDesc, true);
+  setMeta('twitter:card',   'summary_large_image', true);
+  setMeta('twitter:image',  ogImg, true);
   yearEl.textContent = work.date;
   if(work.medium){ mediumEl.textContent = work.medium; }
 
