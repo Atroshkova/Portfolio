@@ -74,7 +74,10 @@
   // ---- Pane switching — instant hide, fade-in only ----
   // No fade-out timeout: avoids the "wrong pane flash" on browser back/forward.
   function showPane() {
-    var isWorks = window.location.hash === '#works';
+    // /notes path → Notes pane; everything else → Works pane
+    var path = window.location.pathname.replace(/\/$/, '');
+    var isNotes = path === '/notes' || window.location.hash === '#notes';
+    var isWorks = !isNotes;
     var nextPane  = isWorks ? paneWorks : paneNotes;
     var otherPane = isWorks ? paneNotes  : paneWorks;
     hideNotePopup();

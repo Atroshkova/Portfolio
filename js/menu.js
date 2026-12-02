@@ -42,9 +42,9 @@
     var key = '';
     if(page === 'about' || page === 'about.html'){ key = 'about'; }
     else if(page === 'archive' || page === 'archive.html'){ key = 'archive'; }
-    else if(page === 'works' && pathname.indexOf('/works/') !== -1){ key = 'works'; }
-    else if(page === 'notes' || (page === 'works.html' && window.location.hash === '#notes')){ key = 'notes'; }
-    else if(page === 'works' || page === 'works.html' || page === 'selected-works'){ key = 'works'; }
+    else if(page === 'notes'){ key = 'notes'; }
+    else if(pathname.indexOf('/works/') !== -1){ key = 'works'; }
+    else if(page === 'works' || page === 'works.html'){ key = 'works'; }
 
     Array.prototype.forEach.call(nav.querySelectorAll('.menu-link'), function(a){
       a.classList.toggle('active', a.getAttribute('data-key') === key);
