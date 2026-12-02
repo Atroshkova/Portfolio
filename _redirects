@@ -1,5 +1,4 @@
-# Clean URLs
-/works/:slug    /project.html    200
+# Clean URLs — static HTML files in /works/ folder handle OG tags
 /works          /works.html      200
 /notes          /works.html      200
 /about          /about.html      200
