@@ -4,6 +4,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const SITE_ID = '114377b0-3878-4580-8349-5022c4758d5d';
 
 exports.handler = async function(event) {
   // Extract slug from path: /works/circle → circle
