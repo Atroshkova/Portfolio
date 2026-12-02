@@ -1,0 +1,1723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — Anastasia Troshkova</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+/* ============================================================
+   ADMIN — overrides on top of the site's style.css
+   Same font (Inter), same palette, same spacing logic.
+   ============================================================ */
+
+/* local variables that map to the site's tokens */
+:root{
+  --surface: rgba(255,255,255,.03);
+  --border:  rgba(255,255,255,.08);
+  --soft:    var(--text-soft);
+  --red:     #c85a5a;
+  --green:   #58a870;
+  --sz:      var(--size-label);        /* 12px — base admin text */
+  --sz-meta: 11px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body{
+  min-height: 100vh;
+  /* override site's flex layout */
+  display: block !important;
+}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+#admin-header{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 32px 18px;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--bg);
+}
+#admin-header h1{
+  font-size: var(--sz-meta);
+  font-weight: 400;
+  letter-spacing: .1em;
+  color: var(--soft);
+  text-transform: uppercase;
+}
+#admin-header h1 span{ color: var(--yellow); }
+
+.header-actions{ display: flex; gap: 12px; align-items: center; }
+
+/* ============================================================
+   TABS — same style as menu links
+   ============================================================ */
+#tab-nav{
+  display: flex;
+  padding: 0 32px;
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  gap: 0;
+}
+.tab-btn{
+  background: none;
+  border: none;
+  border-bottom: 1px solid transparent;
+  color: var(--soft);
+  font-family: var(--font);
+  font-size: var(--sz-meta);
+  letter-spacing: .06em;
+  padding: 14px 20px 13px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color .15s;
+  margin-bottom: -1px;   /* overlap nav border */
+}
+.tab-btn:hover{ color: var(--fg); }
+.tab-btn.active{
+  color: rgba(255,224,51,.7);
+  border-bottom-color: rgba(255,224,51,.5);
+}
+
+/* ============================================================
+   CONTENT AREA
+   ============================================================ */
+#tab-content{
+  padding: 36px 32px;
+  max-width: 860px;
+}
+
+.section-title{
+  font-size: var(--sz-meta);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--soft);
+  margin-bottom: 20px;
+  font-weight: 400;
+}
+
+/* ============================================================
+   BUTTONS — minimal, no fill, letterspace like menu
+   ============================================================ */
+.btn{
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font);
+  font-size: var(--sz-meta);
+  letter-spacing: .06em;
+  padding: 6px 14px;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: none;
+  color: var(--soft);
+  transition: color .15s, border-color .15s;
+  white-space: nowrap;
+  border-radius: 0;
+}
+.btn:hover{ color: var(--fg); border-color: rgba(255,255,255,.2); }
+.btn-yellow{ border-color: rgba(255,224,51,.4); color: rgba(255,224,51,.8); }
+.btn-yellow:hover{ border-color: var(--yellow); color: var(--yellow); }
+.btn-red{ border-color: rgba(200,90,90,.4); color: rgba(200,90,90,.7); }
+.btn-red:hover{ border-color: var(--red); color: var(--red); }
+.btn-green{ border-color: rgba(88,168,112,.4); color: rgba(88,168,112,.8); }
+.btn-green:hover{ border-color: var(--green); color: var(--green); }
+.btn-sm{ font-size: 10px; padding: 4px 10px; }
+
+/* ============================================================
+   FORM ELEMENTS
+   ============================================================ */
+.field{ margin-bottom: 18px; }
+.field label{
+  display: block;
+  font-size: var(--sz-meta);
+  letter-spacing: .08em;
+  color: var(--soft);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  font-weight: 400;
+}
+
+input[type=text],
+textarea,
+select{
+  width: 100%;
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  color: var(--fg);
+  font-family: var(--font);
+  font-size: var(--sz);
+  padding: 7px 0;
+  outline: none;
+  resize: vertical;
+  border-radius: 0;
+  transition: border-color .15s;
+}
+input[type=text]:focus,
+textarea:focus,
+select:focus{
+  border-bottom-color: rgba(255,224,51,.5);
+}
+textarea{ min-height: 90px; line-height: 1.65; }
+input[type=file]{ display: none; }
+
+/* ============================================================
+   CARDS
+   ============================================================ */
+.card-list{ display: flex; flex-direction: column; gap: 0; }
+
+.card{
+  border-bottom: 1px solid var(--border);
+}
+.card:first-child{ border-top: 1px solid var(--border); }
+
+.card-header{
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 0;
+  cursor: pointer;
+  user-select: none;
+}
+.card-header:hover .card-header-title{ color: var(--fg); }
+
+.drag-handle{
+  color: var(--border);
+  cursor: grab;
+  font-size: 14px;
+  line-height: 1;
+  flex-shrink: 0;
+  transition: color .15s;
+}
+.drag-handle:hover{ color: var(--soft); }
+.drag-handle:active{ cursor: grabbing; }
+
+.card-header-title{
+  flex: 1;
+  font-size: var(--sz);
+  color: var(--soft);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: color .15s;
+}
+.card.open .card-header-title{ color: var(--fg); }
+
+.card-header-meta{
+  font-size: var(--sz-meta);
+  color: rgba(255,255,255,.25);
+  flex-shrink: 0;
+  letter-spacing: .04em;
+}
+.card-chevron{
+  color: rgba(255,255,255,.2);
+  font-size: 9px;
+  transition: transform .2s, color .15s;
+}
+.card.open .card-chevron{ transform: rotate(90deg); color: var(--soft); }
+
+.card-body{
+  display: none;
+  padding: 20px 0 24px;
+}
+.card.open .card-body{ display: block; }
+
+/* ============================================================
+   MEDIA GRID
+   ============================================================ */
+.media-grid{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+.media-thumb{
+  position: relative;
+  width: 84px;
+  height: 84px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.media-thumb img,
+.media-thumb video{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.media-thumb-remove{
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  background: rgba(0,0,0,.75);
+  border: none;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255,255,255,.6);
+  font-size: 9px;
+  line-height: 1;
+  transition: color .15s;
+}
+.media-thumb-remove:hover{ color: var(--red); background: rgba(0,0,0,.9); }
+
+.media-add-btn{
+  width: 84px;
+  height: 84px;
+  border: 1px dashed var(--border);
+  background: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  color: rgba(255,255,255,.18);
+  font-size: 10px;
+  font-family: var(--font);
+  letter-spacing: .05em;
+  transition: color .15s, border-color .15s;
+}
+.media-add-btn:hover{
+  color: rgba(255,224,51,.6);
+  border-color: rgba(255,224,51,.3);
+}
+.media-add-btn span{ font-size: 18px; line-height: 1; }
+
+/* ============================================================
+   NOTES
+   ============================================================ */
+.note-preview-img{
+  width: 100%;
+  max-height: 260px;
+  object-fit: contain;
+  margin-bottom: 14px;
+  background: rgba(255,255,255,.02);
+}
+.note-caption-hint{
+  font-size: var(--sz-meta);
+  color: var(--soft);
+  margin-top: 5px;
+  font-style: italic;
+}
+
+/* ============================================================
+   ABOUT
+   ============================================================ */
+.about-para-row{
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-bottom: 10px;
+}
+.about-para-row textarea{ flex: 1; }
+.about-para-row .row-actions{
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 2px;
+}
+
+.list-row{
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.list-row input{ flex: 1; }
+.list-row input.date-input{ flex: 0 0 110px; }
+
+/* ============================================================
+   TOAST
+   ============================================================ */
+#toast{
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  padding: 10px 22px;
+  font-size: var(--sz-meta);
+  letter-spacing: .06em;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity .2s, transform .2s;
+  pointer-events: none;
+  z-index: 999;
+  color: var(--soft);
+}
+#toast.show{ opacity: 1; transform: translateY(0); }
+#toast.ok  { border-color: rgba(88,168,112,.5); color: var(--green); }
+#toast.err { border-color: rgba(200,90,90,.5);  color: var(--red); }
+
+/* ============================================================
+   DIVIDERS / MISC
+   ============================================================ */
+.reset-section{
+  margin-top: 40px;
+  padding-top: 28px;
+  border-top: 1px solid var(--border);
+}
+.reset-section p{
+  font-size: var(--sz-meta);
+  color: var(--soft);
+  margin-bottom: 14px;
+}
+
+.card.dragging{ opacity: .3; }
+.card.drag-over{ border-bottom-color: rgba(255,224,51,.4); }
+
+.hint{
+  font-size: var(--sz-meta);
+  color: var(--soft);
+  font-style: italic;
+  margin-top: 6px;
+  line-height: 1.6;
+}
+
+/* grid helpers */
+.field-grid-3{
+  display: grid;
+  grid-template-columns: 1fr .45fr 1fr;
+  gap: 20px;
+  margin-bottom: 18px;
+}
+</style>
+<link rel="icon" type="image/png" href="favicon.png">
+</head>
+<body>
+
+<header id="admin-header">
+  <h1>ANASTASIA TROSHKOVA — <span>ADMIN</span></h1>
+  <div class="header-actions">
+    <button class="btn btn-green" id="btn-save-all">✓ Save All</button>
+    <button class="btn btn-yellow" id="btn-export">↓ Export JS files</button>
+    <button class="btn" id="btn-export-pages">↓ Export work pages</button>
+  </div>
+</header>
+
+<nav id="tab-nav">
+  <button class="tab-btn active" data-tab="works">Selected Works</button>
+  <button class="tab-btn" data-tab="notes">Notes</button>
+  <button class="tab-btn" data-tab="archive">Archive</button>
+  <button class="tab-btn" data-tab="about">About</button>
+</nav>
+
+<div id="tab-content"></div>
+
+<div id="toast"></div>
+
+<!-- Hidden file inputs -->
+<input type="file" id="file-image"    accept="image/*" multiple>
+<input type="file" id="file-video"    accept="video/*">
+<input type="file" id="file-note-img" accept="image/*">
+<input type="file" id="file-archive"  accept="image/*" multiple>
+<input type="file" id="file-preview"  accept="image/*">
+<input type="file" id="file-cv"       accept="application/pdf">
+
+<script src="js/admin-store.js"></script>
+<script src="js/works-data.js"></script>
+<script src="js/notes-data.js"></script>
+<script src="js/archive-data.js"></script>
+<script>
+/* ============================================================
+   GLOBAL STATE — loaded from localStorage or defaults
+   ============================================================ */
+var state = {
+  works:   AdminStore.load(AdminStore.KEYS.works)   || JSON.parse(JSON.stringify(works)),
+  notes:   AdminStore.load(AdminStore.KEYS.notes)   || JSON.parse(JSON.stringify(notes)),
+  archive: AdminStore.load(AdminStore.KEYS.archive) || JSON.parse(JSON.stringify(archivePhotos)),
+  about:   AdminStore.load(AdminStore.KEYS.about)   || buildDefaultAbout()
+};
+
+function buildDefaultAbout(){
+  return {
+    bio: [
+      "Artist and Cultural Producer.",
+      "Through photography, moving image, and speculative archiving, I seek to encounter and share the raw experience of an individual within larger social and political structures. Often beginning with personal responses to urgent issues that affect my life, I am interested in the invisible narratives and unconscious patterns through which power, propaganda, and othering become embedded in the mundane.",
+      "I work with open-source and research-developed material, often combining it with text and constructing narratives through re-enactment and re-interpretation. Moving between documentation and construction, I use metaphor and fragmentation to explore what lies beyond articulation and the perceptions of Self and Other that emerge from it.",
+      "The aim of my practice is to create space for critical reflection and empathy, raising questions about individual choices without demanding answers, and allowing for uncertainty and the possibility of simply living with what remains unresolved.",
+      "P.S. Commission work\nAlongside my own practice, I take on commissioned projects as a research and production assistant. I help ideas take shape by supporting the research and production process for art projects and exhibitions. I'm particularly interested in bringing together teams of diverse talents for productive creative work. I also take on photography documentation and studio portraits."
+    ],
+    exhibitions: [
+      { date: "July 2025",   text: 'Royal Academy of Art, The Hague; Graduation Show. "How to Choose a Side of a Circle," installation.' },
+      { date: "Feb–Mar 2025", text: 'West Den Haag; Grand Opening. "A Testimony of Birdwatching," installation.' },
+      { date: "Jul–Sep 2024", text: 'Les Rencontres de la Photographie d\'Arles; The Dior Photography and Visual Arts Award for Young Talent, LUMA Arles, France. "6 days," video installation.' },
+      { date: "Jan 2024",    text: 'The Grey Space in the Middle, The Hague; Komma Collective Show. "6 days," video installation.' },
+      { date: "Apr 2023",    text: 'Recyclart, Brussels; Komma Collective Show. "Whisper The Dust," photo series.' },
+      { date: "Oct 2022",    text: 'Dutch Design Week, Eindhoven. "Recipes of Displacement," video installation, made with Uzvar Collective.' }
+    ],
+    education: [
+      { date: "2021–2025", text: "Royal Academy of Art, The Hague, Netherlands Photography" },
+      { date: "2010–2014", text: "Saint Petersburg State University, Russia Bachelor of Laws" }
+    ],
+    email:  "anastasiatroshkova@gmail.com",
+    socials: [
+      { label: "Instagram", url: "https://www.instagram.com/anastasia.troshkova/" },
+      { label: "Are.na",    url: "https://www.are.na/anastasia-troshkova/unfounded-reasoning" }
+    ],
+    cv: null   // base64 data URL of PDF, or null to keep the original file
+  };
+}
+
+/* ============================================================
+   TAB SWITCHING
+   ============================================================ */
+var currentTab = 'works';
+document.querySelectorAll('.tab-btn').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+    btn.classList.add('active');
+    currentTab = btn.dataset.tab;
+    renderTab(currentTab);
+  });
+});
+
+function renderTab(tab){
+  var el = document.getElementById('tab-content');
+  if(tab === 'works')   el.innerHTML = '', renderWorks(el);
+  if(tab === 'notes')   el.innerHTML = '', renderNotes(el);
+  if(tab === 'archive') el.innerHTML = '', renderArchive(el);
+  if(tab === 'about')   el.innerHTML = '', renderAbout(el);
+}
+
+/* ============================================================
+   TOAST
+   ============================================================ */
+var toastTimer;
+function toast(msg, type){
+  var el = document.getElementById('toast');
+  el.textContent = msg;
+  el.className = 'show ' + (type || 'ok');
+  clearTimeout(toastTimer);
+  // Longer display for warnings/errors
+  var dur = (type === 'err') ? 5000 : 2800;
+  toastTimer = setTimeout(function(){ el.className = ''; }, dur);
+}
+
+/* ============================================================
+   SAVE ALL
+   ============================================================ */
+document.getElementById('btn-save-all').addEventListener('click', function(){
+  var btn = this;
+  btn.textContent = 'Saving…';
+  btn.disabled = true;
+  AdminStore.saveAll({
+    works:   state.works,
+    notes:   state.notes,
+    archive: state.archive,
+    about:   state.about
+  }, function(ok){
+    btn.textContent = '✓ Save All';
+    btn.disabled = false;
+    if(ok){
+      toast('Saved — changes are live on the site');
+    } else {
+      toast('Save failed — check your connection', 'err');
+    }
+  });
+});
+
+/* ============================================================
+   EXPORT — download updated JS files
+   ============================================================ */
+/* ============================================================
+   EXPORT WORK PAGES — generates works/slug.html for each work
+   Upload these to GitHub alongside js/ files
+   ============================================================ */
+document.getElementById('btn-export-pages').addEventListener('click', function(){
+  var DOMAIN = 'https://anastasiatroshkova.com';
+
+  var template = [
+    '<!DOCTYPE html>',
+    '<html lang="en">',
+    '<head>',
+    '<base href="/">',
+    '<meta charset="UTF-8">',
+    '<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">',
+    '<title>{{TITLE}} — Anastasia Troshkova</title>',
+    '<meta name="description" content="{{DESC}}">',
+    '<meta property="og:title" content="{{TITLE}} — Anastasia Troshkova">',
+    '<meta property="og:description" content="{{DESC}}">',
+    '<meta property="og:image" content="{{IMAGE}}">',
+    '<meta property="og:url" content="' + DOMAIN + '/works/{{SLUG}}">',
+    '<meta property="og:type" content="article">',
+    '<meta property="og:site_name" content="Anastasia Troshkova">',
+    '<meta name="twitter:card" content="summary_large_image">',
+    '<meta name="twitter:image" content="{{IMAGE}}">',
+    '<link rel="stylesheet" href="css/style.css">',
+    '<link rel="icon" type="image/png" href="favicon.png">',
+    '<scr'+'ipt src="js/nav-type.js"><\/scr'+'ipt>',
+    '</head>',
+    '<body>',
+    '<div id="app">',
+    '  <aside id="app-menu"><nav class="menu-links" id="menu-links"></nav></aside>',
+    '  <main id="app-content">',
+    '    <div class="app-pane active">',
+    '      <aside class="project-info" id="project-info">',
+    '        <h1 class="project-title" id="project-title"></h1>',
+    '        <div class="project-meta"><span class="project-year" id="project-year"></span><span class="project-medium" id="project-medium"></span></div>',
+    '        <div class="project-text" id="project-text"></div>',
+    '      </aside>',
+    '      <div class="project-gallery" id="project-gallery"></div>',
+    '    </div>',
+    '  </main>',
+    '</div>',
+    '<div id="lightbox">',
+    '  <button id="lightbox-close" aria-label="Close">&times;</button>',
+    '  <img id="lightbox-img" src="" alt="">',
+    '</div>',
+    '<scr'+'ipt>window.__WORK_SLUG = \'{{SLUG}}\';<\/scr'+'ipt>',
+    '<scr'+'ipt src="js/admin-store.js"><\/scr'+'ipt>',
+    '<scr'+'ipt src="js/works-data.js"><\/scr'+'ipt>',
+    '<scr'+'ipt src="js/menu.js"><\/scr'+'ipt>',
+    '<scr'+'ipt src="js/project.js"><\/scr'+'ipt>',
+    '<scr'+'ipt src="js/cursor.js"><\/scr'+'ipt>',
+    '</body>',
+    '</html>'
+  ].join('\n');
+
+  function firstLine(text){
+    return (text || '').split('\n\n')[0].replace(/<[^>]+>/g,'').substring(0, 200);
+  }
+
+  state.works.forEach(function(work, i){
+    var slug = work.slug || makeSlug(work.title);
+    var title = work.title.replace(/\s*\([^)]*\d{4}[^)]*\)\s*$/, '').trim();
+    var image = work.preview || (work.images && work.images[0]) || '';
+    // Only use relative paths (not base64) as OG image
+    var ogImage = (image && !image.startsWith('data:')) ? (DOMAIN + '/' + image) : (DOMAIN + '/favicon.png');
+    var desc = firstLine(work.text) || (work.medium + ', ' + work.date);
+
+    var html = template
+      .replace(/\{\{SLUG\}\}/g, slug)
+      .replace(/\{\{TITLE\}\}/g, title.replace(/"/g, '&quot;'))
+      .replace(/\{\{IMAGE\}\}/g, ogImage)
+      .replace(/\{\{DESC\}\}/g, desc.replace(/"/g, '&quot;'));
+
+    setTimeout(function(){ downloadFile('works/' + slug + '.html', html); }, i * 150);
+  });
+
+  toast('Downloading ' + state.works.length + ' files — put them in the works/ folder in GitHub');
+});
+
+document.getElementById('btn-export').addEventListener('click', function(){
+  downloadFile('works-data.js',   buildWorksJS());
+  setTimeout(function(){ downloadFile('notes-data.js',   buildNotesJS()); },   200);
+  setTimeout(function(){ downloadFile('archive-data.js', buildArchiveJS()); }, 400);
+  setTimeout(function(){ downloadFile('about-patch.js',  buildAboutJS()); },   600);
+  toast('Downloading 4 files — replace them in the js/ folder');
+});
+
+function downloadFile(name, content){
+  var a = document.createElement('a');
+  a.href = 'data:text/javascript;charset=utf-8,' + encodeURIComponent(content);
+  a.download = name;
+  a.click();
+}
+
+function buildWorksJS(){
+  var out = 'var works = ' + JSON.stringify(state.works, null, 2) + ';\n\n';
+  out += '// Apply admin overrides if present\n';
+  out += 'if(window.AdminStore) window.AdminStore.applyOverrides();\n';
+  return out;
+}
+function buildNotesJS(){
+  var out = 'var notes = ' + JSON.stringify(state.notes, null, 2) + ';\n\n';
+  out += 'if(window.AdminStore) window.AdminStore.applyOverrides();\n';
+  return out;
+}
+function buildArchiveJS(){
+  var out = 'var archivePhotos = ' + JSON.stringify(state.archive, null, 2) + ';\n\n';
+  out += 'if(window.AdminStore) window.AdminStore.applyOverrides();\n';
+  return out;
+}
+function buildAboutJS(){
+  var out = '// Paste this into about.html to update the About page content\n';
+  out += 'var aboutData = ' + JSON.stringify(state.about, null, 2) + ';\n';
+  return out;
+}
+
+/* ============================================================
+   DRAG-TO-REORDER
+   ============================================================ */
+var dragSrc = null;
+
+function makeDraggable(card, arr, idx, onReorder){
+  card.setAttribute('draggable', 'true');
+  card.addEventListener('dragstart', function(e){
+    dragSrc = { arr: arr, idx: idx };
+    card.classList.add('dragging');
+    e.dataTransfer.effectAllowed = 'move';
+  });
+  card.addEventListener('dragend', function(){
+    card.classList.remove('dragging');
+    document.querySelectorAll('.card').forEach(function(c){ c.classList.remove('drag-over'); });
+  });
+  card.addEventListener('dragover', function(e){
+    e.preventDefault();
+    e.dataTransfer.dropEffect = 'move';
+    card.classList.add('drag-over');
+  });
+  card.addEventListener('dragleave', function(){
+    card.classList.remove('drag-over');
+  });
+  card.addEventListener('drop', function(e){
+    e.preventDefault();
+    card.classList.remove('drag-over');
+    if(!dragSrc || dragSrc.arr !== arr) return;
+    var from = dragSrc.idx, to = idx;
+    if(from === to) return;
+    var item = arr.splice(from, 1)[0];
+    arr.splice(to, 0, item);
+    onReorder();
+  });
+}
+
+/* ============================================================
+   FILE → BASE64 (with image compression via Canvas)
+   ============================================================ */
+
+var IMG_MAX_PX  = 1600;   // longest side, pixels
+var IMG_QUALITY = 0.82;   // JPEG quality 0–1
+var IMG_MAX_MB  = 0.5;    // skip compression if already under this size (MB)
+
+function fileToDataURL(file, cb){
+  // Non-image files (video, PDF) — pass through unchanged
+  if(!file.type.startsWith('image/')){
+    var reader = new FileReader();
+    reader.onload = function(e){ cb(e.target.result); };
+    reader.readAsDataURL(file);
+    return;
+  }
+
+  // Already small — skip compression
+  if(file.size < IMG_MAX_MB * 1024 * 1024){
+    var reader = new FileReader();
+    reader.onload = function(e){ cb(e.target.result); };
+    reader.readAsDataURL(file);
+    return;
+  }
+
+  // Show processing indicator
+  toast('Compressing image…');
+
+  // Compress via Canvas
+  var reader = new FileReader();
+  reader.onload = function(e){
+    var img = new Image();
+    img.onload = function(){
+      var w = img.naturalWidth;
+      var h = img.naturalHeight;
+      var scale = Math.min(1, IMG_MAX_PX / Math.max(w, h));
+      var nw = Math.round(w * scale);
+      var nh = Math.round(h * scale);
+
+      var canvas = document.createElement('canvas');
+      canvas.width  = nw;
+      canvas.height = nh;
+      var ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, nw, nh);
+
+      var compressed = canvas.toDataURL('image/jpeg', IMG_QUALITY);
+
+      var origKB = Math.round(file.size / 1024);
+      var newKB  = Math.round(compressed.length * 0.75 / 1024); // base64 → bytes est.
+      toast('Compressed: ' + origKB + ' KB → ' + newKB + ' KB');
+
+      cb(compressed);
+    };
+    img.onerror = function(){
+      // Fallback: use original if canvas fails
+      cb(e.target.result);
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+/* ============================================================
+   ██████  WORKS TAB
+   ============================================================ */
+function renderWorks(container){
+  var title = document.createElement('div');
+  title.className = 'section-title';
+  title.textContent = 'Selected Works — drag to reorder';
+  container.appendChild(title);
+
+  var addBtn = document.createElement('button');
+  addBtn.className = 'btn btn-yellow';
+  addBtn.style.marginBottom = '20px';
+  addBtn.textContent = '+ Add Work';
+  addBtn.addEventListener('click', function(){
+    state.works.push({
+      title: 'New Work', slug: 'new-work', url: '', medium: '', venue: null,
+      images: [], videos: [], date: '', text: '', videos_last: false
+    });
+    renderTab('works');
+  });
+  container.appendChild(addBtn);
+
+  var list = document.createElement('div');
+  list.className = 'card-list';
+  container.appendChild(list);
+
+  state.works.forEach(function(work, idx){
+    list.appendChild(buildWorkCard(work, idx));
+  });
+}
+
+function buildWorkCard(work, idx){
+  var card = document.createElement('div');
+  card.className = 'card';
+
+  /* -- header -- */
+  var hdr = document.createElement('div');
+  hdr.className = 'card-header';
+  hdr.innerHTML =
+    '<span class="drag-handle" title="Drag to reorder">⠿</span>' +
+    '<span class="card-header-title">' + esc(work.title || 'Untitled') + '</span>' +
+    '<span class="card-header-meta">' + esc(work.date || '') + '</span>' +
+    '<span class="card-chevron">▶</span>';
+  hdr.addEventListener('click', function(e){
+    if(e.target.classList.contains('drag-handle')) return;
+    card.classList.toggle('open');
+  });
+  card.appendChild(hdr);
+
+  /* -- body -- */
+  var body = document.createElement('div');
+  body.className = 'card-body';
+
+  // Title / Date / Medium row
+  // Slug field — auto-generated from title, editable manually
+  var slugInp = document.createElement('input');
+  slugInp.type = 'text';
+  slugInp.value = work.slug || makeSlug(work.title);
+  slugInp.addEventListener('input', function(){
+    work.slug = slugInp.value;
+    slugInp.dataset.manual = '1'; // user edited manually — stop auto-update
+  });
+
+  var titleInp = textInput(work, 'title', function(){
+    hdr.querySelector('.card-header-title').textContent = work.title;
+    // Auto-update slug only if not manually edited
+    if(!slugInp.dataset.manual){
+      var auto = makeSlug(work.title);
+      slugInp.value = auto;
+      work.slug = auto;
+    }
+  });
+
+  var slugFieldWrap = document.createElement('div');
+  slugFieldWrap.className = 'field';
+  var slugLbl = document.createElement('label');
+  slugLbl.textContent = 'URL slug → /works/' + (work.slug || makeSlug(work.title));
+  slugFieldWrap.appendChild(slugLbl);
+  slugInp.addEventListener('input', function(){
+    slugLbl.textContent = 'URL slug → /works/' + slugInp.value;
+  });
+  slugFieldWrap.appendChild(slugInp);
+
+  body.appendChild(fieldRow([
+    field('Title', titleInp),
+    field('Year / Date', textInput(work, 'date', function(){ hdr.querySelector('.card-header-meta').textContent = work.date; })),
+    field('Medium / Type', textInput(work, 'medium'))
+  ], '3-col'));
+  body.appendChild(slugFieldWrap);
+
+  body.appendChild(field('Venue / Exhibition note', textInput(work, 'venue')));
+  body.appendChild(field('Description', textareaInput(work, 'text')));
+
+  // Video order toggle
+  var videoLastRow = document.createElement('div');
+  videoLastRow.className = 'field';
+  var vl = document.createElement('label');
+  vl.style.display = 'flex'; vl.style.alignItems = 'center'; vl.style.gap = '8px';
+  vl.style.cursor = 'pointer'; vl.style.textTransform = 'none'; vl.style.fontSize = '12px';
+  var vlCheck = document.createElement('input');
+  vlCheck.type = 'checkbox'; vlCheck.checked = !!work.videos_last;
+  vlCheck.addEventListener('change', function(){ work.videos_last = vlCheck.checked; });
+  vl.appendChild(vlCheck);
+  vl.appendChild(document.createTextNode('Show video after photos (videos_last)'));
+  videoLastRow.appendChild(vl);
+  body.appendChild(videoLastRow);
+
+  // Images
+  body.appendChild(mediaSection(work, 'images', idx));
+
+  // Videos
+  body.appendChild(mediaSection(work, 'videos', idx));
+
+  // Preview image (hover on Selected Works)
+  body.appendChild(previewSection(work));
+
+  // Delete work
+  var del = document.createElement('div');
+  del.style.marginTop = '16px';
+  var delBtn = document.createElement('button');
+  delBtn.className = 'btn btn-red btn-sm';
+  delBtn.textContent = '✕ Remove this work';
+  delBtn.addEventListener('click', function(){
+    if(!confirm('Remove "' + (work.title || 'this work') + '"?')) return;
+    state.works.splice(idx, 1);
+    renderTab('works');
+  });
+  del.appendChild(delBtn);
+  body.appendChild(del);
+
+  card.appendChild(body);
+
+  makeDraggable(card, state.works, idx, function(){ renderTab('works'); });
+
+  return card;
+}
+
+function previewSection(work){
+  var wrap = document.createElement('div');
+  wrap.className = 'field';
+  var lbl = document.createElement('label');
+  lbl.textContent = 'Hover preview (Selected Works)';
+  wrap.appendChild(lbl);
+
+  var hint = document.createElement('p');
+  hint.className = 'hint';
+  hint.style.marginBottom = '8px';
+  hint.textContent = 'Shows when cursor hovers the work title. If empty, uses the first photo.';
+  wrap.appendChild(hint);
+
+  var row = document.createElement('div');
+  row.style.display = 'flex'; row.style.gap = '10px'; row.style.alignItems = 'center';
+
+  var thumb = document.createElement('div');
+  thumb.style.cssText = 'width:80px;height:60px;border:1px solid var(--border);overflow:hidden;flex-shrink:0';
+  var thumbImg = document.createElement('img');
+  thumbImg.style.cssText = 'width:100%;height:100%;object-fit:cover';
+  thumbImg.src = work.preview || (work.images && work.images[0]) || '';
+  thumb.appendChild(thumbImg);
+
+  var pickBtn = mkBtn(work.preview ? '↑ Replace preview' : '↑ Set custom preview', function(){
+    var inp = document.getElementById('file-preview');
+    inp._work = work;
+    inp._thumbImg = thumbImg;
+    inp._pickBtn = pickBtn;
+    inp.value = ''; inp.click();
+  });
+  pickBtn.className = 'btn btn-sm';
+
+  var clearBtn = mkBtn('✕ Use first photo', function(){
+    work.preview = null;
+    thumbImg.src = work.images && work.images[0] ? work.images[0] : '';
+    clearBtn.style.display = 'none';
+    pickBtn.textContent = '↑ Set custom preview';
+  });
+  clearBtn.className = 'btn btn-sm btn-red';
+  clearBtn.style.display = work.preview ? 'inline-flex' : 'none';
+
+  row.appendChild(thumb); row.appendChild(pickBtn); row.appendChild(clearBtn);
+  wrap.appendChild(row);
+  return wrap;
+}
+
+function mediaSection(work, key, workIdx){
+  var wrap = document.createElement('div');
+  wrap.className = 'field';
+  var lbl = document.createElement('label');
+  lbl.textContent = key === 'images' ? 'Photos' : 'Videos';
+  wrap.appendChild(lbl);
+
+  var grid = document.createElement('div');
+  grid.className = 'media-grid';
+
+  function refreshGrid(){
+    grid.innerHTML = '';
+    (work[key] || []).forEach(function(src, i){
+      var thumb = document.createElement('div');
+      thumb.className = 'media-thumb';
+
+      if(key === 'videos'){
+        var v = document.createElement('video');
+        v.src = src; v.muted = true; v.preload = 'metadata';
+        thumb.appendChild(v);
+      } else {
+        var img = document.createElement('img');
+        img.src = src; img.alt = '';
+        thumb.appendChild(img);
+      }
+
+      var rm = document.createElement('button');
+      rm.className = 'media-thumb-remove'; rm.textContent = '×';
+      rm.title = 'Remove';
+      rm.addEventListener('click', function(){
+        work[key].splice(i, 1);
+        refreshGrid();
+      });
+      thumb.appendChild(rm);
+      grid.appendChild(thumb);
+    });
+
+    // Add button
+    var addBtn = document.createElement('button');
+    addBtn.className = 'media-add-btn';
+    addBtn.innerHTML = '<span>+</span>' + (key === 'images' ? 'Photo' : 'Video');
+    addBtn.addEventListener('click', function(){
+      var inp = document.getElementById(key === 'images' ? 'file-image' : 'file-video');
+      inp._target = work[key];
+      inp._onDone = function(){ refreshGrid(); };
+      inp.value = '';
+      inp.click();
+    });
+    grid.appendChild(addBtn);
+  }
+
+  refreshGrid();
+  wrap.appendChild(grid);
+  return wrap;
+}
+
+/* ============================================================
+   ██████  NOTES TAB
+   ============================================================ */
+function renderNotes(container){
+  var title = document.createElement('div');
+  title.className = 'section-title';
+  title.textContent = 'Notes — drag to reorder';
+  container.appendChild(title);
+
+  var addBtn = document.createElement('button');
+  addBtn.className = 'btn btn-yellow';
+  addBtn.style.marginBottom = '20px';
+  addBtn.textContent = '+ Add Note';
+  addBtn.addEventListener('click', function(){
+    state.notes.push({ image: '', text: '' });
+    renderTab('notes');
+  });
+  container.appendChild(addBtn);
+
+  var list = document.createElement('div');
+  list.className = 'card-list';
+  container.appendChild(list);
+
+  state.notes.forEach(function(note, idx){
+    list.appendChild(buildNoteCard(note, idx));
+  });
+}
+
+function buildNoteCard(note, idx){
+  var card = document.createElement('div');
+  card.className = 'card';
+
+  var label = 'A' + String(idx + 1).padStart(3, '0');
+
+  var hdr = document.createElement('div');
+  hdr.className = 'card-header';
+  hdr.innerHTML =
+    '<span class="drag-handle">⠿</span>' +
+    '<span class="card-header-title">' + label + (note.text ? ' — ' + esc(note.text.substring(0,40)) : '') + '</span>' +
+    '<span class="card-chevron">▶</span>';
+  hdr.addEventListener('click', function(e){
+    if(e.target.classList.contains('drag-handle')) return;
+    card.classList.toggle('open');
+  });
+  card.appendChild(hdr);
+
+  var body = document.createElement('div');
+  body.className = 'card-body';
+
+  // Image preview + upload
+  var imgWrap = document.createElement('div');
+  imgWrap.className = 'field';
+
+  var previewLbl = document.createElement('label');
+  previewLbl.textContent = 'Photo';
+  imgWrap.appendChild(previewLbl);
+
+  var preview = document.createElement('img');
+  preview.className = 'note-preview-img';
+  preview.src = note.image || '';
+  preview.style.display = note.image ? 'block' : 'none';
+  imgWrap.appendChild(preview);
+
+  var pickBtn = document.createElement('button');
+  pickBtn.className = 'btn btn-sm';
+  pickBtn.style.marginTop = '8px';
+  pickBtn.textContent = note.image ? '↑ Replace photo' : '↑ Upload photo';
+  pickBtn.addEventListener('click', function(){
+    var inp = document.getElementById('file-note-img');
+    inp._target = note;
+    inp._preview = preview;
+    inp._pickBtn = pickBtn;
+    inp.value = '';
+    inp.click();
+  });
+  imgWrap.appendChild(pickBtn);
+
+  if(note.image){
+    var rmImgBtn = document.createElement('button');
+    rmImgBtn.className = 'btn btn-red btn-sm';
+    rmImgBtn.style.marginLeft = '6px';
+    rmImgBtn.style.marginTop = '8px';
+    rmImgBtn.textContent = '✕ Remove photo';
+    rmImgBtn.addEventListener('click', function(){
+      note.image = '';
+      preview.src = '';
+      preview.style.display = 'none';
+      rmImgBtn.style.display = 'none';
+      pickBtn.textContent = '↑ Upload photo';
+    });
+    imgWrap.appendChild(rmImgBtn);
+  }
+
+  body.appendChild(imgWrap);
+
+  // Caption / text
+  var captionWrap = document.createElement('div');
+  captionWrap.className = 'field';
+  var captionLbl = document.createElement('label');
+  captionLbl.textContent = 'Caption (italic, optional)';
+  captionWrap.appendChild(captionLbl);
+
+  var captionTA = document.createElement('textarea');
+  captionTA.style.minHeight = '60px';
+  captionTA.value = note.text || '';
+  captionTA.placeholder = 'Leave empty for no caption';
+  captionTA.addEventListener('input', function(){
+    note.text = captionTA.value;
+    hdr.querySelector('.card-header-title').textContent =
+      label + (note.text ? ' — ' + note.text.substring(0,40) : '');
+  });
+  captionWrap.appendChild(captionTA);
+
+  var captionHint = document.createElement('p');
+  captionHint.className = 'note-caption-hint';
+  captionHint.textContent = 'Caption will appear in italic on hover (desktop) and below the image (mobile).';
+  captionWrap.appendChild(captionHint);
+  body.appendChild(captionWrap);
+
+  // Delete
+  var delWrap = document.createElement('div');
+  delWrap.style.marginTop = '12px';
+  var delBtn = document.createElement('button');
+  delBtn.className = 'btn btn-red btn-sm';
+  delBtn.textContent = '✕ Remove note';
+  delBtn.addEventListener('click', function(){
+    if(!confirm('Remove ' + label + '?')) return;
+    state.notes.splice(idx, 1);
+    renderTab('notes');
+  });
+  delWrap.appendChild(delBtn);
+  body.appendChild(delWrap);
+
+  card.appendChild(body);
+
+  makeDraggable(card, state.notes, idx, function(){ renderTab('notes'); });
+
+  return card;
+}
+
+/* ============================================================
+   ██████  ARCHIVE TAB
+   ============================================================ */
+function renderArchive(container){
+  var title = document.createElement('div');
+  title.className = 'section-title';
+  title.textContent = 'Archive — drag to reorder';
+  container.appendChild(title);
+
+  var addBtn = document.createElement('button');
+  addBtn.className = 'btn btn-yellow';
+  addBtn.style.marginBottom = '20px';
+  addBtn.textContent = '+ Add Photos';
+  addBtn.addEventListener('click', function(){
+    var inp = document.getElementById('file-archive');
+    inp.value = '';
+    inp.click();
+  });
+  container.appendChild(addBtn);
+
+  var grid = document.createElement('div');
+  grid.className = 'media-grid';
+  grid.style.flexWrap = 'wrap';
+  container.appendChild(grid);
+
+  function refreshGrid(){
+    grid.innerHTML = '';
+    state.archive.forEach(function(src, i){
+      var thumb = document.createElement('div');
+      thumb.className = 'media-thumb';
+      thumb.setAttribute('draggable', 'true');
+
+      var img = document.createElement('img');
+      img.src = src; img.alt = '';
+      thumb.appendChild(img);
+
+      var rm = document.createElement('button');
+      rm.className = 'media-thumb-remove'; rm.textContent = '×';
+      rm.addEventListener('click', function(){
+        state.archive.splice(i, 1);
+        refreshGrid();
+      });
+      thumb.appendChild(rm);
+
+      // Drag on archive thumbs
+      thumb.addEventListener('dragstart', function(e){
+        dragSrc = { arr: state.archive, idx: i };
+        thumb.classList.add('dragging');
+        e.dataTransfer.effectAllowed = 'move';
+      });
+      thumb.addEventListener('dragend', function(){ thumb.classList.remove('dragging'); });
+      thumb.addEventListener('dragover', function(e){
+        e.preventDefault(); thumb.classList.add('drag-over');
+      });
+      thumb.addEventListener('dragleave', function(){ thumb.classList.remove('drag-over'); });
+      thumb.addEventListener('drop', function(e){
+        e.preventDefault(); thumb.classList.remove('drag-over');
+        if(!dragSrc || dragSrc.arr !== state.archive) return;
+        var from = dragSrc.idx, to = i;
+        if(from === to) return;
+        var item = state.archive.splice(from, 1)[0];
+        state.archive.splice(to, 0, item);
+        refreshGrid();
+      });
+
+      grid.appendChild(thumb);
+    });
+  }
+
+  refreshGrid();
+
+  // Wire archive file input
+  document.getElementById('file-archive').addEventListener('change', function(e){
+    var files = Array.from(e.target.files);
+    var done = 0;
+    files.forEach(function(file){
+      fileToDataURL(file, function(dataURL){
+        state.archive.push(dataURL);
+        done++;
+        if(done === files.length) refreshGrid();
+      });
+    });
+  });
+}
+
+/* ============================================================
+   ██████  ABOUT TAB
+   ============================================================ */
+function renderAbout(container){
+  var ab = state.about;
+
+  var title = document.createElement('div');
+  title.className = 'section-title';
+  title.textContent = 'About page';
+  container.appendChild(title);
+
+  // ---- Bio paragraphs ----
+  var bioLbl = document.createElement('label');
+  bioLbl.className = 'section-title';
+  bioLbl.style.marginBottom = '8px';
+  bioLbl.textContent = 'Bio paragraphs';
+  container.appendChild(bioLbl);
+
+  var bioList = document.createElement('div');
+  bioList.id = 'bio-list';
+  container.appendChild(bioList);
+
+  function refreshBio(){
+    bioList.innerHTML = '';
+    ab.bio.forEach(function(para, i){
+      var row = document.createElement('div');
+      row.className = 'about-para-row';
+
+      var ta = document.createElement('textarea');
+      ta.style.minHeight = '70px';
+      ta.value = para;
+      ta.addEventListener('input', function(){ ab.bio[i] = ta.value; });
+      row.appendChild(ta);
+
+      var acts = document.createElement('div');
+      acts.className = 'row-actions';
+
+      var up = mkBtn('↑', function(){
+        if(i === 0) return;
+        ab.bio.splice(i - 1, 0, ab.bio.splice(i, 1)[0]);
+        refreshBio();
+      });
+      up.className = 'btn btn-sm'; up.title = 'Move up';
+
+      var dn = mkBtn('↓', function(){
+        if(i === ab.bio.length - 1) return;
+        ab.bio.splice(i + 1, 0, ab.bio.splice(i, 1)[0]);
+        refreshBio();
+      });
+      dn.className = 'btn btn-sm'; dn.title = 'Move down';
+
+      var rm = mkBtn('✕', function(){
+        ab.bio.splice(i, 1); refreshBio();
+      });
+      rm.className = 'btn btn-red btn-sm'; rm.title = 'Remove';
+
+      acts.appendChild(up); acts.appendChild(dn); acts.appendChild(rm);
+      row.appendChild(acts);
+      bioList.appendChild(row);
+    });
+
+    var addPBtn = mkBtn('+ Add paragraph', function(){
+      ab.bio.push(''); refreshBio();
+    });
+    addPBtn.className = 'btn btn-sm';
+    addPBtn.style.marginTop = '4px';
+    bioList.appendChild(addPBtn);
+  }
+  refreshBio();
+
+  container.appendChild(hr());
+
+  // ---- Exhibitions ----
+  container.appendChild(sectionLabel('Selected Exhibitions'));
+  var exList = document.createElement('div');
+  exList.id = 'ex-list';
+  container.appendChild(exList);
+
+  function refreshEx(){
+    exList.innerHTML = '';
+    ab.exhibitions.forEach(function(item, i){
+      exList.appendChild(factRow(item, i, ab.exhibitions, refreshEx));
+    });
+    var addBtn = mkBtn('+ Add Exhibition', function(){
+      ab.exhibitions.push({ date: '', text: '' }); refreshEx();
+    });
+    addBtn.className = 'btn btn-sm';
+    addBtn.style.marginTop = '4px';
+    exList.appendChild(addBtn);
+  }
+  refreshEx();
+
+  container.appendChild(hr());
+
+  // ---- Education ----
+  container.appendChild(sectionLabel('Education'));
+  var eduList = document.createElement('div');
+  container.appendChild(eduList);
+
+  function refreshEdu(){
+    eduList.innerHTML = '';
+    ab.education.forEach(function(item, i){
+      eduList.appendChild(factRow(item, i, ab.education, refreshEdu));
+    });
+    var addBtn = mkBtn('+ Add Entry', function(){
+      ab.education.push({ date: '', text: '' }); refreshEdu();
+    });
+    addBtn.className = 'btn btn-sm';
+    addBtn.style.marginTop = '4px';
+    eduList.appendChild(addBtn);
+  }
+  refreshEdu();
+
+  container.appendChild(hr());
+
+  // ---- Contact ----
+  container.appendChild(sectionLabel('Contact'));
+  container.appendChild(field('Email', textInput(ab, 'email')));
+
+  // ---- Social links (dynamic) ----
+  container.appendChild(sectionLabel('Social links'));
+  if(!ab.socials) ab.socials = [];
+  var socialsList = document.createElement('div');
+  container.appendChild(socialsList);
+
+  function refreshSocials(){
+    socialsList.innerHTML = '';
+    ab.socials.forEach(function(s, i){
+      var row = document.createElement('div');
+      row.className = 'list-row';
+
+      var labelIn = document.createElement('input');
+      labelIn.type = 'text'; labelIn.style.flex = '0 0 110px';
+      labelIn.value = s.label; labelIn.placeholder = 'Label (e.g. Instagram)';
+      labelIn.addEventListener('input', function(){ s.label = labelIn.value; });
+
+      var urlIn = document.createElement('input');
+      urlIn.type = 'text'; urlIn.value = s.url; urlIn.placeholder = 'https://…';
+      urlIn.addEventListener('input', function(){ s.url = urlIn.value; });
+
+      var rm = mkBtn('✕', function(){ ab.socials.splice(i,1); refreshSocials(); });
+      rm.className = 'btn btn-red btn-sm';
+
+      row.appendChild(labelIn); row.appendChild(urlIn); row.appendChild(rm);
+      socialsList.appendChild(row);
+    });
+    var addSoc = mkBtn('+ Add link', function(){
+      ab.socials.push({ label: '', url: '' }); refreshSocials();
+    });
+    addSoc.className = 'btn btn-sm';
+    addSoc.style.marginTop = '4px';
+    socialsList.appendChild(addSoc);
+  }
+  refreshSocials();
+
+  container.appendChild(hr());
+
+  // ---- CV PDF ----
+  container.appendChild(sectionLabel('CV PDF'));
+  var cvWrap = document.createElement('div');
+  cvWrap.className = 'field';
+
+  var cvStatus = document.createElement('p');
+  cvStatus.style.cssText = 'font-size:11px;color:var(--soft);margin-bottom:10px';
+  cvStatus.textContent = ab.cv ? 'Custom CV loaded (from admin)' : 'Using original CV_Anastasia_Troshkova.pdf';
+  cvWrap.appendChild(cvStatus);
+
+  var cvBtnRow = document.createElement('div');
+  cvBtnRow.style.display = 'flex'; cvBtnRow.style.gap = '10px';
+
+  var cvUpBtn = mkBtn('↑ Upload new CV (PDF)', function(){
+    var inp = document.getElementById('file-cv');
+    inp.value = ''; inp.click();
+  });
+  cvUpBtn.className = 'btn btn-sm btn-yellow';
+
+  var cvClearBtn = mkBtn('✕ Remove custom CV', function(){
+    ab.cv = null;
+    cvStatus.textContent = 'Using original CV_Anastasia_Troshkova.pdf';
+    cvClearBtn.style.display = 'none';
+  });
+  cvClearBtn.className = 'btn btn-sm btn-red';
+  cvClearBtn.style.display = ab.cv ? 'inline-flex' : 'none';
+
+  document.getElementById('file-cv').addEventListener('change', function(e){
+    if(!e.target.files[0]) return;
+    fileToDataURL(e.target.files[0], function(dataURL){
+      ab.cv = dataURL;
+      cvStatus.textContent = 'Custom CV loaded: ' + e.target.files[0].name;
+      cvClearBtn.style.display = 'inline-flex';
+      toast('CV loaded — save to apply');
+    });
+  });
+
+  cvBtnRow.appendChild(cvUpBtn); cvBtnRow.appendChild(cvClearBtn);
+  cvWrap.appendChild(cvBtnRow);
+  container.appendChild(cvWrap);
+
+  var hint = document.createElement('p');
+  hint.className = 'hint';
+  hint.textContent = 'Save → changes apply on the site immediately via localStorage.';
+  container.appendChild(hint);
+
+  // ---- Reset ----
+  container.appendChild(resetSection());
+}
+
+function factRow(item, i, arr, refresh){
+  var row = document.createElement('div');
+  row.className = 'list-row';
+
+  var dateIn = document.createElement('input');
+  dateIn.type = 'text'; dateIn.className = 'date-input';
+  dateIn.value = item.date; dateIn.placeholder = 'Date';
+  dateIn.addEventListener('input', function(){ item.date = dateIn.value; });
+
+  var textIn = document.createElement('input');
+  textIn.type = 'text'; textIn.value = item.text; textIn.placeholder = 'Text';
+  textIn.addEventListener('input', function(){ item.text = textIn.value; });
+
+  var up = mkBtn('↑', function(){
+    if(i === 0) return;
+    arr.splice(i - 1, 0, arr.splice(i, 1)[0]); refresh();
+  });
+  up.className = 'btn btn-sm'; up.title = 'Move up';
+
+  var dn = mkBtn('↓', function(){
+    if(i === arr.length - 1) return;
+    arr.splice(i + 1, 0, arr.splice(i, 1)[0]); refresh();
+  });
+  dn.className = 'btn btn-sm'; dn.title = 'Move down';
+
+  var rm = mkBtn('✕', function(){
+    arr.splice(i, 1); refresh();
+  });
+  rm.className = 'btn btn-red btn-sm'; rm.title = 'Remove';
+
+  row.appendChild(dateIn); row.appendChild(textIn);
+  row.appendChild(up); row.appendChild(dn); row.appendChild(rm);
+  return row;
+}
+
+function resetSection(){
+  var wrap = document.createElement('div');
+  wrap.className = 'reset-section';
+  var p = document.createElement('p');
+  p.textContent = 'Reset all admin changes and restore original site data:';
+  wrap.appendChild(p);
+  var btn = mkBtn('↺ Reset all data to defaults', function(){
+    if(!confirm('This will remove all your admin changes and restore the original site data. Are you sure?')) return;
+    Object.values(AdminStore.KEYS).forEach(AdminStore.clear);
+    state.works   = JSON.parse(JSON.stringify(works));
+    state.notes   = JSON.parse(JSON.stringify(notes));
+    state.archive = JSON.parse(JSON.stringify(archivePhotos));
+    state.about   = buildDefaultAbout();
+    renderTab(currentTab);
+    toast('Reset to defaults');
+  });
+  btn.className = 'btn btn-red';
+  wrap.appendChild(btn);
+  return wrap;
+}
+
+/* ============================================================
+   HELPERS
+   ============================================================ */
+function field(labelText, input){
+  var wrap = document.createElement('div');
+  wrap.className = 'field';
+  if(labelText){
+    var lbl = document.createElement('label');
+    lbl.textContent = labelText;
+    wrap.appendChild(lbl);
+  }
+  wrap.appendChild(input);
+  return wrap;
+}
+
+function fieldRow(fields, cls){
+  var row = document.createElement('div');
+  row.className = cls === '3-col' ? 'field-grid-3' : 'field-grid-3';
+  fields.forEach(function(f){ row.appendChild(f); });
+  return row;
+}
+
+function textInput(obj, key, onChange){
+  var inp = document.createElement('input');
+  inp.type = 'text';
+  inp.value = obj[key] || '';
+  inp.addEventListener('input', function(){
+    obj[key] = inp.value || null;
+    if(onChange) onChange();
+  });
+  return inp;
+}
+
+function textareaInput(obj, key){
+  var ta = document.createElement('textarea');
+  ta.value = obj[key] || '';
+  ta.style.minHeight = '130px';
+  ta.addEventListener('input', function(){ obj[key] = ta.value; });
+  return ta;
+}
+
+function mkBtn(label, fn){
+  var b = document.createElement('button');
+  b.className = 'btn'; b.textContent = label;
+  b.addEventListener('click', fn);
+  return b;
+}
+
+function sectionLabel(text){
+  var el = document.createElement('div');
+  el.className = 'section-title';
+  el.style.marginBottom = '10px';
+  el.textContent = text;
+  return el;
+}
+
+function hr(){
+  var el = document.createElement('div');
+  el.style.cssText = 'border-top:1px solid var(--border);margin:24px 0';
+  return el;
+}
+
+function esc(str){
+  return String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function makeSlug(title){
+  return String(title || '')
+    .toLowerCase()
+    .replace(/['']/g, '')          // remove apostrophes
+    .replace(/[^a-z0-9]+/g, '-')  // non-alphanumeric → dash
+    .replace(/^-+|-+$/g, '');     // trim leading/trailing dashes
+}
+
+/* ============================================================
+   FILE INPUT WIRING
+   ============================================================ */
+document.getElementById('file-image').addEventListener('change', function(e){
+  var arr = this._target;
+  var onDone = this._onDone;
+  var files = Array.from(e.target.files);
+  var done = 0;
+  files.forEach(function(file){
+    fileToDataURL(file, function(dataURL){
+      arr.push(dataURL);
+      done++;
+      if(done === files.length && onDone) onDone();
+    });
+  });
+});
+
+document.getElementById('file-video').addEventListener('change', function(e){
+  var arr = this._target;
+  var onDone = this._onDone;
+  var file = e.target.files[0];
+  if(!file) return;
+  var mb = (file.size / 1024 / 1024).toFixed(1);
+  if(file.size > 30 * 1024 * 1024){
+    toast('Video is ' + mb + ' MB — browsers cannot compress video. Use HandBrake or iMovie to reduce size before uploading.', 'err');
+  } else if(file.size > 10 * 1024 * 1024){
+    toast('Video: ' + mb + ' MB — consider compressing for faster loading');
+  }
+  fileToDataURL(file, function(dataURL){
+    arr.push(dataURL);
+    if(onDone) onDone();
+  });
+});
+
+document.getElementById('file-preview').addEventListener('change', function(e){
+  var work    = this._work;
+  var thumbImg = this._thumbImg;
+  var pickBtn  = this._pickBtn;
+  if(!e.target.files[0] || !work) return;
+  fileToDataURL(e.target.files[0], function(dataURL){
+    work.preview = dataURL;
+    if(thumbImg) thumbImg.src = dataURL;
+    if(pickBtn)  pickBtn.textContent = '↑ Replace preview';
+    toast('Preview image set');
+  });
+});
+
+document.getElementById('file-note-img').addEventListener('change', function(e){
+  var note    = this._target;
+  var preview = this._preview;
+  var pickBtn = this._pickBtn;
+  if(!e.target.files[0]) return;
+  fileToDataURL(e.target.files[0], function(dataURL){
+    note.image = dataURL;
+    if(preview){ preview.src = dataURL; preview.style.display = 'block'; }
+    if(pickBtn){ pickBtn.textContent = '↑ Replace photo'; }
+    toast('Photo loaded');
+  });
+});
+
+/* ============================================================
+   AUTH
+   ============================================================ */
+var HASH = '52ed80676c1dd0c60ddbdf835fe0a2103187ac068b00841777368ce8b7f8fa0b';
+
+function sha256(str){
+  // Simple but sufficient: use SubtleCrypto
+  var buf = new TextEncoder().encode(str);
+  return crypto.subtle.digest('SHA-256', buf).then(function(hash){
+    return Array.from(new Uint8Array(hash))
+      .map(function(b){ return b.toString(16).padStart(2,'0'); })
+      .join('');
+  });
+}
+
+function showLoginScreen(){
+  document.getElementById('admin-header').style.display = 'none';
+  document.getElementById('tab-nav').style.display = 'none';
+  document.getElementById('tab-content').style.display = 'none';
+  document.getElementById('toast').style.display = 'none';
+
+  var screen = document.createElement('div');
+  screen.id = 'login-screen';
+  screen.style.cssText = [
+    'display:flex',
+    'flex-direction:column',
+    'align-items:center',
+    'justify-content:center',
+    'min-height:100vh',
+    'gap:32px'
+  ].join(';');
+
+  var title = document.createElement('div');
+  title.style.cssText = 'font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)';
+  title.textContent = 'Anastasia Troshkova — Admin';
+  screen.appendChild(title);
+
+  var form = document.createElement('div');
+  form.style.cssText = 'display:flex;flex-direction:column;gap:16px;width:240px';
+
+  var inp = document.createElement('input');
+  inp.type = 'password';
+  inp.placeholder = 'Password';
+  inp.style.cssText = [
+    'background:none',
+    'border:none',
+    'border-bottom:1px solid var(--border)',
+    'color:var(--fg)',
+    'font-family:var(--font)',
+    'font-size:var(--size-label)',
+    'padding:8px 0',
+    'outline:none',
+    'width:100%',
+    'text-align:center',
+    'letter-spacing:.1em'
+  ].join(';');
+
+  var err = document.createElement('div');
+  err.style.cssText = 'font-size:11px;color:rgba(200,90,90,.7);text-align:center;min-height:16px;letter-spacing:.05em';
+
+  var btn = document.createElement('button');
+  btn.textContent = 'Enter';
+  btn.className = 'btn btn-yellow';
+  btn.style.cssText = 'align-self:center;padding:7px 28px;letter-spacing:.1em';
+
+  function tryLogin(){
+    var val = inp.value;
+    sha256(val).then(function(hash){
+      if(hash === HASH){
+        try{ sessionStorage.setItem('at_auth','1'); }catch(e){}
+        screen.remove();
+        unlockUI();
+      } else {
+        err.textContent = 'Wrong password';
+        inp.value = '';
+        inp.focus();
+      }
+    });
+  }
+
+  btn.addEventListener('click', tryLogin);
+  inp.addEventListener('keydown', function(e){ if(e.key === 'Enter') tryLogin(); });
+
+  form.appendChild(inp);
+  form.appendChild(err);
+  form.appendChild(btn);
+  screen.appendChild(form);
+  document.body.appendChild(screen);
+  setTimeout(function(){ inp.focus(); }, 50);
+}
+
+function unlockUI(){
+  document.getElementById('admin-header').style.display = '';
+  document.getElementById('tab-nav').style.display = '';
+  document.getElementById('tab-content').style.display = '';
+  document.getElementById('toast').style.display = '';
+  renderTab('works');
+}
+
+/* ============================================================
+   INIT
+   ============================================================ */
+try{
+  if(sessionStorage.getItem('at_auth') === '1'){
+    unlockUI();
+  } else {
+    showLoginScreen();
+  }
+} catch(e){
+  showLoginScreen();
+}
+</script>
+</body>
+</html>

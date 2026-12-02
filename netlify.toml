@@ -1,0 +1,28 @@
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+[[redirects]]
+  from = "/works/:slug"
+  to = "/.netlify/functions/works"
+  status = 200
+
+[[redirects]]
+  from = "/works"
+  to = "/works.html"
+  status = 200
+
+[[redirects]]
+  from = "/notes"
+  to = "/works.html"
+  status = 200
+
+[[redirects]]
+  from = "/about"
+  to = "/about.html"
+  status = 200
+
+[[redirects]]
+  from = "/archive"
+  to = "/archive.html"
+  status = 200
