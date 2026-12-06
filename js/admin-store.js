@@ -7,10 +7,11 @@
 (function(global){
 
   var KEYS = {
-    works:   'works',
-    notes:   'notes',
-    archive: 'archive',
-    about:   'about'
+    works:       'works',
+    notes:       'notes',
+    archive:     'archive',
+    about:       'about',
+    menu_images: 'menu_images'
   };
 
   var API_SAVE = '/.netlify/functions/data-save';
@@ -110,7 +111,7 @@
    * Call this once on page load (async).
    */
   function syncFromServer(cb){
-    var keys = ['works', 'notes', 'archive', 'about'];
+    var keys = ['works', 'notes', 'archive', 'about', 'menu_images'];
     var done = 0;
     var changed = false;
     keys.forEach(function(key){

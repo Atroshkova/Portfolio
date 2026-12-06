@@ -22,8 +22,7 @@
     return null;
   }
 
-  // Pick a specific representative image for each menu key.
-  // Falls back to the first available work image where there is no better pick.
+  // Default images per section
   var sectionImages = {
     about:   'https://freight.cargo.site/w/1200/i/70cba17eade1213ce134a9edfd13b7c35e6a288103f011b91148ea252b8b4b71/Stranger-Self-portrait.jpg',
     works:   'https://freight.cargo.site/w/1200/i/93f23001e12cf8752f1ae37a4c453b13a5025fe35578f41bbec4d2e5d24b21a6/INSTALLATION-VIEW.jpg',
@@ -31,6 +30,14 @@
     archive: 'images/archive/MagnoliaFilmLab367809.jpg',
     cv:      null
   };
+
+  // Override with admin-saved images if available
+  if(window.AdminStore){
+    var _mi = AdminStore.load('menu_images');
+    if(_mi){
+      Object.keys(_mi).forEach(function(k){ if(_mi[k]) sectionImages[k] = _mi[k]; });
+    }
+  }
 
   var nav = document.getElementById('menu-links');
   if(!nav) return;

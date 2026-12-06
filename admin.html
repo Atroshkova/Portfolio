@@ -411,6 +411,7 @@ input[type=file]{ display: none; }
   <button class="tab-btn" data-tab="notes">Notes</button>
   <button class="tab-btn" data-tab="archive">Archive</button>
   <button class="tab-btn" data-tab="about">About</button>
+  <button class="tab-btn" data-tab="menu-previews">Menu Previews</button>
 </nav>
 
 <div id="tab-content"></div>
@@ -422,8 +423,9 @@ input[type=file]{ display: none; }
 <input type="file" id="file-video"    accept="video/*">
 <input type="file" id="file-note-img" accept="image/*">
 <input type="file" id="file-archive"  accept="image/*" multiple>
-<input type="file" id="file-preview"  accept="image/*">
-<input type="file" id="file-cv"       accept="application/pdf">
+<input type="file" id="file-preview"      accept="image/*">
+<input type="file" id="file-cv"           accept="application/pdf">
+<input type="file" id="file-menu-preview" accept="image/*">
 
 <script src="js/admin-store.js"></script>
 <script src="js/works-data.js"></script>
@@ -434,10 +436,16 @@ input[type=file]{ display: none; }
    GLOBAL STATE — loaded from localStorage or defaults
    ============================================================ */
 var state = {
-  works:   AdminStore.load(AdminStore.KEYS.works)   || JSON.parse(JSON.stringify(works)),
-  notes:   AdminStore.load(AdminStore.KEYS.notes)   || JSON.parse(JSON.stringify(notes)),
-  archive: AdminStore.load(AdminStore.KEYS.archive) || JSON.parse(JSON.stringify(archivePhotos)),
-  about:   AdminStore.load(AdminStore.KEYS.about)   || buildDefaultAbout()
+  works:      AdminStore.load(AdminStore.KEYS.works)   || JSON.parse(JSON.stringify(works)),
+  notes:      AdminStore.load(AdminStore.KEYS.notes)   || JSON.parse(JSON.stringify(notes)),
+  archive:    AdminStore.load(AdminStore.KEYS.archive) || JSON.parse(JSON.stringify(archivePhotos)),
+  about:      AdminStore.load(AdminStore.KEYS.about)   || buildDefaultAbout(),
+  menuImages: AdminStore.load('menu_images') || {
+    about:   null,
+    works:   null,
+    notes:   null,
+    archive: null
+  }
 };
 
 function buildDefaultAbout(){
@@ -485,10 +493,12 @@ document.querySelectorAll('.tab-btn').forEach(function(btn){
 
 function renderTab(tab){
   var el = document.getElementById('tab-content');
-  if(tab === 'works')   el.innerHTML = '', renderWorks(el);
-  if(tab === 'notes')   el.innerHTML = '', renderNotes(el);
-  if(tab === 'archive') el.innerHTML = '', renderArchive(el);
-  if(tab === 'about')   el.innerHTML = '', renderAbout(el);
+  el.innerHTML = '';
+  if(tab === 'works')         renderWorks(el);
+  if(tab === 'notes')         renderNotes(el);
+  if(tab === 'archive')       renderArchive(el);
+  if(tab === 'about')         renderAbout(el);
+  if(tab === 'menu-previews') renderMenuPreviews(el);
 }
 
 /* ============================================================
@@ -513,10 +523,11 @@ document.getElementById('btn-save-all').addEventListener('click', function(){
   btn.textContent = 'Saving…';
   btn.disabled = true;
   AdminStore.saveAll({
-    works:   state.works,
-    notes:   state.notes,
-    archive: state.archive,
-    about:   state.about
+    works:        state.works,
+    notes:        state.notes,
+    archive:      state.archive,
+    about:        state.about,
+    menu_images:  state.menuImages
   }, function(ok){
     btn.textContent = '✓ Save All';
     btn.disabled = false;
@@ -1450,6 +1461,96 @@ function factRow(item, i, arr, refresh){
   row.appendChild(dateIn); row.appendChild(textIn);
   row.appendChild(up); row.appendChild(dn); row.appendChild(rm);
   return row;
+}
+
+/* ============================================================
+   ██████  MENU PREVIEWS TAB
+   ============================================================ */
+function renderMenuPreviews(container){
+  var title = document.createElement('div');
+  title.className = 'section-title';
+  title.textContent = 'Menu hover previews — desktop only';
+  container.appendChild(title);
+
+  var hint = document.createElement('p');
+  hint.className = 'hint';
+  hint.style.marginBottom = '28px';
+  hint.textContent = 'These images appear when hovering menu items on desktop. Upload a custom photo or leave empty to keep the default.';
+  container.appendChild(hint);
+
+  var sections = [
+    { key: 'about',   label: 'About' },
+    { key: 'works',   label: 'Selected Works' },
+    { key: 'notes',   label: 'Notes' },
+    { key: 'archive', label: 'Archive' }
+  ];
+
+  sections.forEach(function(s){
+    var wrap = document.createElement('div');
+    wrap.className = 'field';
+    wrap.style.marginBottom = '24px';
+
+    var lbl = document.createElement('label');
+    lbl.textContent = s.label;
+    wrap.appendChild(lbl);
+
+    var row = document.createElement('div');
+    row.style.display = 'flex'; row.style.gap = '12px'; row.style.alignItems = 'center';
+
+    // Thumbnail
+    var thumb = document.createElement('div');
+    thumb.style.cssText = 'width:100px;height:70px;border:1px solid var(--border);overflow:hidden;flex-shrink:0;background:#0d0d0d';
+    var thumbImg = document.createElement('img');
+    thumbImg.style.cssText = 'width:100%;height:100%;object-fit:cover';
+    thumbImg.src = state.menuImages[s.key] || '';
+    thumbImg.style.display = state.menuImages[s.key] ? 'block' : 'none';
+    thumb.appendChild(thumbImg);
+
+    var btns = document.createElement('div');
+    btns.style.display = 'flex'; btns.style.gap = '8px'; btns.style.flexWrap = 'wrap';
+
+    var pickBtn = mkBtn(state.menuImages[s.key] ? '↑ Replace' : '↑ Upload photo', function(){
+      var inp = document.getElementById('file-menu-preview');
+      inp._key = s.key;
+      inp._thumbImg = thumbImg;
+      inp._pickBtn = pickBtn;
+      inp._clearBtn = clearBtn;
+      inp.value = ''; inp.click();
+    });
+    pickBtn.className = 'btn btn-sm btn-yellow';
+
+    var clearBtn = mkBtn('✕ Remove', function(){
+      state.menuImages[s.key] = null;
+      thumbImg.src = ''; thumbImg.style.display = 'none';
+      clearBtn.style.display = 'none';
+      pickBtn.textContent = '↑ Upload photo';
+    });
+    clearBtn.className = 'btn btn-sm btn-red';
+    clearBtn.style.display = state.menuImages[s.key] ? 'inline-flex' : 'none';
+
+    btns.appendChild(pickBtn); btns.appendChild(clearBtn);
+    row.appendChild(thumb); row.appendChild(btns);
+    wrap.appendChild(row);
+    container.appendChild(wrap);
+  });
+
+  // File input handler
+  document.getElementById('file-menu-preview').addEventListener('change', function handler(e){
+    var key      = this._key;
+    var thumbImg = this._thumbImg;
+    var pickBtn  = this._pickBtn;
+    var clearBtn = this._clearBtn;
+    if(!e.target.files[0]) return;
+    fileToDataURL(e.target.files[0], function(dataURL){
+      state.menuImages[key] = dataURL;
+      thumbImg.src = dataURL; thumbImg.style.display = 'block';
+      pickBtn.textContent = '↑ Replace';
+      if(clearBtn) clearBtn.style.display = 'inline-flex';
+      toast('Photo loaded — click Save All to apply');
+    });
+    // remove listener to avoid duplicates
+    document.getElementById('file-menu-preview').removeEventListener('change', handler);
+  });
 }
 
 function resetSection(){

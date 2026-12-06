@@ -17,8 +17,7 @@ var archivePhotos = [
   "images/archive/Photo10_9A.jpg",
   "images/archive/QWERTY.AA007.jpg",
   "images/archive/QWERTY.AA009.jpg",
-  "images/archive/QWERTY.AA011.jpg",
+  "images/archive/QWERTY.AA011.jpg"
 ];
 
-// Apply admin overrides if present
 if(window.AdminStore) window.AdminStore.applyOverrides();

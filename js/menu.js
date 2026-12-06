@@ -54,4 +54,30 @@
   updateActive();
   window.addEventListener('hashchange', updateActive);
 
+  // Social links — bottom of menu, same style as menu links
+  var appMenu = document.getElementById('app-menu');
+  if(appMenu){
+    // Get socials from admin store if available
+    var socialLinks = [
+      { label: 'Instagram', url: 'https://www.instagram.com/anastasia.troshkova/' },
+      { label: 'Are.na',    url: 'https://www.are.na/anastasia-troshkova/unfounded-reasoning' }
+    ];
+    if(window.AdminStore){
+      var _ab2 = AdminStore.load(AdminStore.KEYS.about);
+      if(_ab2 && _ab2.socials && _ab2.socials.length) socialLinks = _ab2.socials;
+    }
+
+    var icons = document.createElement('div');
+    icons.className = 'menu-icons menu-socials';
+    socialLinks.forEach(function(s){
+      var a = document.createElement('a');
+      a.href = s.url;
+      a.textContent = s.label;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      icons.appendChild(a);
+    });
+    appMenu.appendChild(icons);
+  }
+
 })();
