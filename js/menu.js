@@ -60,7 +60,7 @@
     // Get socials from admin store if available
     var socialLinks = [
       { label: 'Instagram', url: 'https://www.instagram.com/anastasia.troshkova/' },
-      { label: 'Are.na',    url: 'https://www.are.na/anastasia-troshkova/unfounded-reasoning' }
+      { label: 'Are.na',    url: 'https://www.are.na/anastasia-troshkova' }
     ];
     if(window.AdminStore){
       var _ab2 = AdminStore.load(AdminStore.KEYS.about);
